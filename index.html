@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tu negocio | Menú</title>
+
+<style>
+:root {
+  --acento: #ed542e;
+  --fondo: #151311;
+  --tarjeta: #24211e;
+  --texto: #ffffff;
+  --fondo-url: url("fondo.jpg");
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: Arial, sans-serif;
+}
+
+/* PORTADA PERSONALIZABLE */
+
+.hero {
+  min-height: 330px;
+  padding: 35px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  background:
+    linear-gradient(
+      rgba(0,0,0,.55),
+      rgba(0,0,0,.82)
+    ),
+    var(--fondo-url) center/cover;
+}
+
+.logo {
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  border: 2px solid white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  background: #252525;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: clamp(28px, 7vw, 46px);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.hero p {
+  margin-top: 10px;
+  color: #ddd;
+}
+
+/* CONTENIDO */
+
+.container {
+  max-width: 850px;
+  margin: auto;
+  padding: 25px 16px 120px;
+}
+
+h2 {
+  margin: 20px 0;
+  font-size: 24px;
+}
+
+/* BUSCADOR */
+
+.search {
+  width: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #48413c;
+  background: #272321;
+  color: white;
+  font-size: 16px;
+  outline: none;
+}
+
+/* CATEGORÍAS */
+
+.categories {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 17px 0;
+}
+
+.categories button {
+  border: 1px solid #555;
+  border-radius: 30px;
+  padding: 11px 18px;
+  white-space: nowrap;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.categories button.active {
+  background: var(--acento);
+  border-color: var(--acento);
+}
+
+/* PRODUCTOS */
+
+.product {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px;
+  margin-bottom: 12px;
+  background: var(--tarjeta);
+  border-radius: 15px;
+  border: 1px solid #37312d;
+}
+
+.product img {
+  width: 105px;
+  height: 105px;
+  object-fit: cover;
+  border-radius: 11px;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.info h3 {
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.info p {
+  color: #bbb;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.price {
+  color: #ff855e;
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 9px;
+}
+
+/* CANTIDADES */
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.quantity button {
+  width: 31px;
+  height: 31px;
+  border: none;
+  border-radius: 8px;
+  background: var(--acento);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* PEDIDO */
+
+.order {
+  background: #24211e;
+  border: 1px solid #48413c;
+  padding: 20px;
+  margin-top: 30px;
+  border-radius: 15px;
+}
+
+.order-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 14px;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 21px;
+  font-weight: bold;
+  padding: 17px 0;
+  border-top: 1px solid #555;
+}
+
+textarea {
+  width: 100%;
+  min-height: 75px;
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 10px;
+  background: #171513;
+  border: 1px solid #555;
+  color: white;
+  resize: vertical;
+}
+
+.whatsapp {
+  width: 100%;
+  padding: 17px;
+  border: none;
+  border-radius: 12px;
+  background: #20c568;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  color: #888;
+  font-size: 12px;
+  padding: 25px;
+}
+
+@media(max-width:450px) {
+  .product img {
+    width: 85px;
+    height: 95px;
+  }
+
+  .info h3 {
+    font-size: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="logo">TU LOGO</div>
+  <h1>LA BURGER HOUSE</h1>
+  <p>El sabor que estabas buscando.</p>
+</header>
+
+<main class="container">
+
+  <h2>Nuestro menú</h2>
+
+  <input
+    class="search"
+    id="search"
+    placeholder="Buscar hamburguesas, bebidas..."
+    oninput="render()"
+  >
+
+  <nav class="categories" id="categories"></nav>
+
+  <div id="products"></div>
+
+  <section class="order">
+    <h2>Tu pedido</h2>
+
+    <div id="summary">
+      <p>Aún no seleccionas productos.</p>
+    </div>
+
+    <textarea
+      id="notes"
+      placeholder="Observaciones de tu pedido..."
+    ></textarea>
+
+    <div class="total">
+      <span>Total estimado</span>
+      <span id="total">$0</span>
+    </div>
+
+    <button class="whatsapp" onclick="sendOrder()">
+      Enviar pedido por WhatsApp
+    </button>
+  </section>
+
+</main>
+
+<footer>
+  Menú digital desarrollado por NOVAT
+</footer>
+
+<script>
+
+// PERSONALIZACIÓN DEL NEGOCIO
+
+const CONFIG = {
+  whatsapp: "56912345678",
+  nombre: "LA BURGER HOUSE"
+};
+
+// CATÁLOGO DE EJEMPLO
+
+const products = [
+  {
+    name: "Hamburguesa clásica",
+    category: "Hamburguesas",
+    description: "Carne, cheddar, lechuga y salsa especial.",
+    price: 4500,
+    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400",
+    qty: 0
+  },
+  {
+    name: "Hamburguesa doble",
+    category: "Hamburguesas",
+    description: "Doble carne, doble cheddar y BBQ.",
+    price: 6200,
+    image: "https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=400",
+    qty: 0
+  },
+  {
+    name: "Completo italiano",
+    category: "Completos",
+    description: "Vienesa, tomate, palta y mayonesa.",
+    price: 2800,
+    image: "https://images.unsplash.com/photo-1612392062798-2dbaa50b5a95?w=400",
+    qty: 0
+  },
+  {
+    name: "Coca-Cola",
+    category: "Bebidas",
+    description: "Bebida individual.",
+    price: 1500,
+    image: "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400",
+    qty: 0
+  }
+];
+
+const categories = [
+  "Todos",
+  ...new Set(products.map(p => p.category))
+];
+
+let activeCategory = "Todos";
+
+function money(n) {
+  return "$" + n.toLocaleString("es-CL");
+}
+
+// NAVEGACIÓN
+
+function renderCategories() {
+  document.getElementById("categories").innerHTML =
+    categories.map(c => `
+      <button
+        class="${c === activeCategory ? "active" : ""}"
+        onclick="selectCategory('${c}')">
+        ${c}
+      </button>
+    `).join("");
+}
+
+function selectCategory(c) {
+  activeCategory = c;
+  render();
+}
+
+// MOSTRAR PRODUCTOS
+
+function render() {
+  renderCategories();
+
+  const term = document
+    .getElementById("search")
+    .value.toLowerCase();
+
+  const filtered = products.filter(p =>
+    (activeCategory === "Todos" ||
+     p.category === activeCategory) &&
+    (p.name + " " + p.description)
+      .toLowerCase().includes(term)
+  );
+
+  document.getElementById("products").innerHTML =
+    filtered.map(p => {
+      const i = products.indexOf(p);
+
+      return `
+        <article class="product">
+          <img
+            src="${p.image}"
+            alt="${p.name}"
+            loading="lazy"
+          >
+
+          <div class="info">
+            <h3>${p.name}</h3>
+            <p>${p.description}</p>
+            <div class="price">${money(p.price)}</div>
+
+            <div class="quantity">
+              <button onclick="changeQty(${i},-1)">−</button>
+              <span>${p.qty}</span>
+              <button onclick="changeQty(${i},1)">+</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("") || "<p>No encontramos productos.</p>";
+
+  updateOrder();
+}
+
+// MODIFICAR CANTIDADES
+
+function changeQty(i, amount) {
+  products[i].qty = Math.max(
+    0,
+    products[i].qty + amount
+  );
+
+  render();
+}
+
+// RESUMEN
+
+function updateOrder() {
+  const selected = products.filter(p => p.qty > 0);
+
+  const total = selected.reduce(
+    (sum,p) => sum + p.price * p.qty, 0
+  );
+
+  document.getElementById("summary").innerHTML =
+    selected.length
+      ? selected.map(p => `
+          <div class="order-line">
+            <span>${p.qty} × ${p.name}</span>
+            <strong>${money(p.price*p.qty)}</strong>
+          </div>
+        `).join("")
+      : "<p>Aún no seleccionas productos.</p>";
+
+  document.getElementById("total").textContent =
+    money(total);
+
+  return {selected,total};
+}
+
+// WHATSAPP
+
+function sendOrder() {
+  const {selected,total} = updateOrder();
+
+  if (!selected.length) {
+    alert("Selecciona al menos un producto.");
+    return;
+  }
+
+  const notes = document.getElementById("notes").value;
+
+  let message =
+    `Hola, quisiera realizar un pedido en ${CONFIG.nombre}:\n\n`;
+
+  selected.forEach(p => {
+    message += `${p.qty} x ${p.name} - ${money(p.qty*p.price)}\n`;
+  });
+
+  message += `\nTotal estimado: ${money(total)}`;
+  message += `\nObservaciones: ${notes || "Ninguna"}`;
+
+  const url =
+    `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
+
+  window.open(url, "_blank");
+}
+
+render();
+
+</script>
+
+</body>
+</html>
